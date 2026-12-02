@@ -269,6 +269,11 @@ body::after {
   height: 100vh;
   height: 100svh;
   overflow: hidden;
+  /* texto em fluxo: título, subtítulo e passos nunca se sobrepõem */
+  display: flex;
+  flex-direction: column;
+  padding: calc(clamp(110px, 16vh, 180px) + env(safe-area-inset-top, 0px)) var(--gut-r)
+    calc(48px + env(safe-area-inset-bottom, 0px)) var(--gut-l);
 }
 .hero__sticky::before {
   /* horizonte e guias muito discretos */
@@ -298,14 +303,12 @@ body::after {
   filter: drop-shadow(0 40px 40px rgba(0, 0, 0, 0.5));
 }
 .hero__copy {
-  position: absolute;
-  left: var(--gut-l);
-  top: calc(clamp(120px, 18vh, 200px) + env(safe-area-inset-top, 0px));
-  width: min(620px, 46vw);
+  position: relative;
+  width: min(760px, 46vw);
   z-index: 2;
 }
 .hero__title {
-  font: 700 clamp(46px, 6.1vw, 108px) / 0.94 var(--display);
+  font: 700 clamp(46px, min(5.6vw, 10.5vh), 100px) / 0.94 var(--display);
   font-stretch: 115%;
   letter-spacing: -0.045em;
   text-wrap: balance;
@@ -321,9 +324,9 @@ body::after {
   color: rgba(242, 243, 240, 0.66);
 }
 .hero__steps {
-  position: absolute;
-  left: var(--gut-l);
-  bottom: calc(48px + env(safe-area-inset-bottom, 0px));
+  position: relative;
+  margin-top: auto;
+  padding-top: 28px;
   width: min(420px, 40vw);
   display: grid;
   z-index: 2;
@@ -1103,10 +1106,12 @@ body::after {
   .hero {
     height: 240vh;
   }
+  .hero__sticky {
+    padding-top: calc(96px + env(safe-area-inset-top, 0px));
+    padding-bottom: calc(32px + env(safe-area-inset-bottom, 0px));
+  }
   .hero__copy {
-    top: calc(96px + env(safe-area-inset-top, 0px));
     width: auto;
-    right: var(--gut-r);
   }
   .hero__title {
     font-size: clamp(38px, 10.6vw, 60px);
@@ -1117,8 +1122,6 @@ body::after {
   }
   .hero__steps {
     width: auto;
-    right: var(--gut-r);
-    bottom: calc(32px + env(safe-area-inset-bottom, 0px));
   }
   .hero__progress {
     left: var(--gut-l);
