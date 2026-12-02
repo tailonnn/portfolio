@@ -19,6 +19,7 @@ gsap.registerPlugin(ScrollTrigger)
 
 function Nav() {
   const [open, setOpen] = useState(false)
+  const [active, setActive] = useState('')
   const bar = useRef<HTMLDivElement>(null)
   useEffect(() => {
     let raf = 0
@@ -29,6 +30,13 @@ function Nav() {
         const p = h.scrollTop / Math.max(1, h.scrollHeight - h.clientHeight)
         bar.current?.style.setProperty('--p', p.toFixed(4))
         document.body.classList.toggle('scrolled', h.scrollTop > 40)
+        // seção atual: a última âncora do menu que já passou de 40% da tela
+        let cur = ''
+        for (const n of NAV) {
+          const sec = document.querySelector(n.href)
+          if (sec && sec.getBoundingClientRect().top <= window.innerHeight * 0.4) cur = n.href
+        }
+        setActive(cur)
         raf = 0
       })
     }
@@ -65,13 +73,18 @@ function Nav() {
         <i />
       </button>
       <nav id="nav-links" className="nav__links" aria-label="Principal" onClick={() => setOpen(false)}>
+        <span className="nav__buddy" aria-hidden>
+          <Dobra mood="happy" pose="wave" still />
+          <span className="nav__buddy-say">Pra onde vamos?</span>
+        </span>
         {NAV.map((n) => (
-          <a key={n.href} href={n.href}>
+          <a key={n.href} href={n.href} className={active === n.href ? 'is-current' : ''} aria-current={active === n.href ? 'true' : undefined}>
             {n.label}
           </a>
         ))}
         <a className="nav__cta" href={WHATSAPP_URL} target="_blank" rel="noopener">
           WhatsApp
+          <small>(47) 99147-7267</small>
         </a>
       </nav>
       <div className="nav__ruler" ref={bar} aria-hidden />
