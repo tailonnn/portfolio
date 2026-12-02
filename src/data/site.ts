@@ -6,7 +6,7 @@
 export const WHATSAPP_URL = 'https://wa.me/5547991477267'
 
 /** URL completa do Instagram. Se for null, o link não aparece. */
-export const INSTAGRAM_URL: string | null = 'https://www.instagram.com/tailonfvieira/'
+export const INSTAGRAM_URL: string | null = 'https://www.instagram.com/voxsite.com.br/'
 
 export const NAV = [
   { href: '#servico', label: 'Serviço' },
