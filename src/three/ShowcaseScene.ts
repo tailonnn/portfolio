@@ -113,7 +113,7 @@ export function createShowcaseScene(canvas: HTMLCanvasElement, opts: { still?: b
   const loader = new THREE.TextureLoader()
   const aniso = renderer.capabilities.getMaxAnisotropy()
   const tex = (url: string) => {
-    const t = loader.load(url, () => !still || render())
+    const t = loader.load(url, () => (still ? render() : (dirty = true)))
     t.colorSpace = THREE.SRGBColorSpace
     t.anisotropy = aniso
     return t
@@ -233,6 +233,7 @@ export function createShowcaseScene(canvas: HTMLCanvasElement, opts: { still?: b
   let baseX = 0
   let baseY = 0
   let turn = -0.38
+  let dirty = true
   const start = performance.now()
   let last = start
 
@@ -254,6 +255,7 @@ export function createShowcaseScene(canvas: HTMLCanvasElement, opts: { still?: b
     baseX = narrow ? -0.4 * s : visW * 0.215 - 0.45 * s
     turn = narrow ? -0.2 : -0.38
     baseY = narrow ? 0 : -visH * 0.02
+    dirty = true
     if (still) render()
   }
 
@@ -270,6 +272,11 @@ export function createShowcaseScene(canvas: HTMLCanvasElement, opts: { still?: b
     prog += (target - prog) * Math.min(1, k * 1.6)
     px += (tx - px) * k * 0.9
     py += (ty - py) * k * 0.9
+    // só desenha enquanto algo se move: parado, a imagem fica 100% estável
+    const moving =
+      t < 2.4 || Math.abs(target - prog) > 1e-4 || Math.abs(tx - px) > 1e-4 || Math.abs(ty - py) > 1e-4 || dirty
+    if (!moving) return
+    dirty = false
     place(t)
     render()
   }
@@ -278,16 +285,15 @@ export function createShowcaseScene(canvas: HTMLCanvasElement, opts: { still?: b
     for (const it of items) {
       // entrada: sobe da profundidade em cascata
       const e = still ? 1 : easeOut(clamp((t - 0.15 - it.delay) / 1.6))
-      const float = still ? 0 : Math.sin(t * 0.55 + it.phase) * 0.07
       it.obj.position.set(
         it.home.x,
-        it.home.y + float - (1 - e) * 0.9 + prog * it.depth * -0.35,
+        it.home.y - (1 - e) * 0.9 + prog * it.depth * -0.35,
         it.home.z - (1 - e) * 4 + prog * it.depth * 0.6,
       )
       it.obj.rotation.set(
-        it.rot.x + (1 - e) * 0.35 + (still ? 0 : Math.sin(t * 0.4 + it.phase) * 0.012),
+        it.rot.x + (1 - e) * 0.35,
         it.rot.y + (1 - e) * -0.25,
-        it.rot.z + (still ? 0 : Math.cos(t * 0.33 + it.phase) * 0.008),
+        it.rot.z,
       )
       it.obj.scale.setScalar(0.92 + e * 0.08)
       // brilho acompanha o mouse
@@ -295,7 +301,7 @@ export function createShowcaseScene(canvas: HTMLCanvasElement, opts: { still?: b
       ;(it.sheen.material as THREE.MeshBasicMaterial).opacity = 0.05 * e
     }
     root.position.set(baseX, baseY + prog * 0.8, 0)
-    root.rotation.set(0.1 + py * 0.07 + prog * 0.12, turn + px * 0.16, 0.015)
+    root.rotation.set(0.1 + py * 0.035 + prog * 0.12, turn + px * 0.08, 0.015)
   }
 
   const ro = new ResizeObserver(layout)
@@ -322,6 +328,7 @@ export function createShowcaseScene(canvas: HTMLCanvasElement, opts: { still?: b
     setActive: (on) => {
       active = on
       if (on && !raf && !still) {
+        dirty = true
         last = performance.now()
         raf = requestAnimationFrame(frame)
       }
