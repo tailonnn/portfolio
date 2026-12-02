@@ -257,58 +257,33 @@ body::after {
 }
 
 /* ---------- ABERTURA ---------- */
+/* texto e cena em blocos separados: nada fica por cima do texto */
 .hero {
   position: relative;
-  height: 300vh;
-  background: radial-gradient(70% 60% at 68% 58%, #1b1e1c 0%, var(--black) 70%);
+  min-height: 100vh;
+  min-height: 100svh;
+  display: flex;
+  align-items: center;
+  padding: calc(110px + env(safe-area-inset-top, 0px)) var(--gut-r) 90px var(--gut-l);
+  overflow: hidden;
+  background: radial-gradient(60% 70% at 72% 52%, #17201b 0%, #0f1210 45%, var(--black) 78%);
   color: var(--paper);
 }
-.hero__sticky {
-  position: sticky;
-  top: 0;
-  height: 100vh;
-  height: 100svh;
-  overflow: hidden;
-  /* texto em fluxo: título, subtítulo e passos nunca se sobrepõem */
-  display: flex;
-  flex-direction: column;
-  padding: calc(clamp(110px, 16vh, 180px) + env(safe-area-inset-top, 0px)) var(--gut-r)
-    calc(48px + env(safe-area-inset-bottom, 0px)) var(--gut-l);
-}
-.hero__sticky::before {
-  /* horizonte e guias muito discretos */
+.hero::before {
+  /* guias de grade muito discretas */
   content: '';
   position: absolute;
   inset: 0;
-  background: linear-gradient(transparent calc(78% - 1px), rgba(242, 243, 240, 0.07) 78%, transparent calc(78% + 1px)),
-    repeating-linear-gradient(90deg, rgba(242, 243, 240, 0.03) 0 1px, transparent 1px calc(100% / 12));
+  background: repeating-linear-gradient(90deg, rgba(242, 243, 240, 0.028) 0 1px, transparent 1px calc(100% / 12));
   pointer-events: none;
-}
-.hero__canvas {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-}
-.hero__flat {
-  display: none;
-}
-.hero--flat .hero__flat {
-  display: block;
-  position: absolute;
-  right: 6vw;
-  top: 50%;
-  width: min(46vw, 620px);
-  transform: translateY(-40%) perspective(1200px) rotateY(-18deg) rotateX(6deg);
-  filter: drop-shadow(0 40px 40px rgba(0, 0, 0, 0.5));
 }
 .hero__copy {
   position: relative;
-  width: min(760px, 46vw);
   z-index: 2;
+  width: min(700px, 44vw);
 }
 .hero__title {
-  font: 700 clamp(46px, min(5.6vw, 10.5vh), 100px) / 0.94 var(--display);
+  font: 700 clamp(44px, min(5.4vw, 10vh), 96px) / 0.95 var(--display);
   font-stretch: 115%;
   letter-spacing: -0.045em;
   text-wrap: balance;
@@ -321,65 +296,85 @@ body::after {
   max-width: 38ch;
   font-size: 18px;
   line-height: 1.55;
-  color: rgba(242, 243, 240, 0.66);
+  color: rgba(242, 243, 240, 0.7);
 }
-.hero__steps {
-  position: relative;
-  margin-top: auto;
-  padding-top: 28px;
-  width: min(420px, 40vw);
-  display: grid;
-  z-index: 2;
-}
-.hero__steps li {
-  grid-area: 1 / 1;
-  display: grid;
-  grid-template-columns: 36px 1fr;
-  gap: 12px;
-  opacity: 0;
-  transform: translateY(12px);
-  transition: opacity 0.6s var(--ease), transform 0.7s var(--ease);
-}
-.hero__steps li.is-past {
-  transform: translateY(-12px);
-}
-.hero__steps li.is-on {
-  opacity: 1;
-  transform: none;
-}
-.hero__steps span {
-  font: 500 12px/1.9 var(--mono);
-  color: var(--green);
-}
-.hero__steps p {
-  font-size: 16px;
-  line-height: 1.5;
-  color: rgba(242, 243, 240, 0.86);
-}
-.hero__progress {
-  position: absolute;
-  right: var(--gut-r);
-  bottom: calc(58px + env(safe-area-inset-bottom, 0px));
-  width: 160px;
-  height: 1px;
-  background: var(--hair-d);
-  z-index: 2;
-}
-.hero__progress i {
+.hero__stage {
   position: absolute;
   inset: 0;
-  background: var(--green);
-  transform-origin: 0 50%;
-  transform: scaleX(var(--p, 0));
+  z-index: 1;
+  pointer-events: none;
 }
-.hero__hint {
+.hero__canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+.hero__flat {
+  display: none;
+}
+.hero--flat .hero__canvas {
+  display: none;
+}
+.hero--flat .hero__flat {
+  display: block;
+  position: absolute;
+  right: 6vw;
+  top: 50%;
+  width: min(44vw, 640px);
+  border-radius: 8px;
+  transform: translateY(-50%) perspective(1400px) rotateY(-16deg) rotateX(5deg);
+  box-shadow: 0 50px 80px -30px rgba(0, 0, 0, 0.8), 0 0 0 6px #1a1d1c;
+}
+.hero__caption {
   position: absolute;
   right: var(--gut-r);
-  bottom: calc(72px + env(safe-area-inset-bottom, 0px));
-  font-size: 13px;
-  color: rgba(242, 243, 240, 0.5);
-  opacity: calc(1 - var(--p, 0) * 6);
-  z-index: 2;
+  bottom: 32px;
+  font: 500 11px/1.4 var(--mono);
+  letter-spacing: 0.02em;
+  color: rgba(242, 243, 240, 0.42);
+}
+.hero__caption span {
+  color: var(--green);
+  margin-right: 8px;
+}
+
+/* telas estreitas ou em pé: texto em cima, cena embaixo */
+@media (max-width: 1100px), (max-aspect-ratio: 1/1) {
+  .hero {
+    min-height: 0;
+    flex-direction: column;
+    align-items: stretch;
+    padding: calc(100px + env(safe-area-inset-top, 0px)) var(--gut-r) 24px var(--gut-l);
+  }
+  .hero__copy {
+    width: auto;
+  }
+  .hero__title {
+    font-size: clamp(38px, 8vw, 72px);
+  }
+  /* no celular a cena vem depois do texto, num bloco próprio */
+  .hero__stage {
+    position: relative;
+    inset: auto;
+    height: clamp(300px, 84vw, 680px);
+    margin: 20px calc(var(--gut-r) * -1) 0 calc(var(--gut-l) * -1);
+  }
+  .hero__canvas {
+    height: calc(100% - 40px);
+  }
+  .hero--flat .hero__flat {
+    left: 50%;
+    right: auto;
+    width: 84%;
+    transform: translate(-50%, -50%) perspective(1000px) rotateY(-12deg);
+  }
+  .hero__caption {
+    left: var(--gut-l);
+    right: var(--gut-r);
+    bottom: 0;
+  }
 }
 
 /* ---------- SERVIÇO ---------- */
@@ -1103,41 +1098,12 @@ body::after {
 }
 
 @media (max-width: 760px) {
-  .hero {
-    height: 240vh;
-  }
-  .hero__sticky {
-    padding-top: calc(96px + env(safe-area-inset-top, 0px));
-    padding-bottom: calc(32px + env(safe-area-inset-bottom, 0px));
-  }
-  .hero__copy {
-    width: auto;
-  }
   .hero__title {
     font-size: clamp(38px, 10.6vw, 60px);
   }
   .hero__sub {
     margin-top: 18px;
     font-size: 16px;
-  }
-  .hero__steps {
-    width: auto;
-  }
-  .hero__progress {
-    left: var(--gut-l);
-    right: var(--gut-r);
-    width: auto;
-    bottom: calc(18px + env(safe-area-inset-bottom, 0px));
-  }
-  .hero__hint {
-    display: none;
-  }
-  .hero--flat .hero__flat {
-    left: var(--gut-l);
-    right: var(--gut-r);
-    width: auto;
-    top: 58%;
-    transform: translateY(-50%);
   }
   .svc__reasons {
     grid-template-columns: 1fr;
@@ -1190,25 +1156,6 @@ body::after {
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
-  }
-  .hero {
-    height: auto;
-  }
-  .hero__sticky {
-    position: relative;
-    min-height: 100svh;
-  }
-  .hero__steps {
-    gap: 14px;
-  }
-  .hero__steps li {
-    grid-area: auto;
-    opacity: 1;
-    transform: none;
-  }
-  .hero__progress,
-  .hero__hint {
-    display: none;
   }
   *,
   *::before,
