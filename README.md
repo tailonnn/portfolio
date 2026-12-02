@@ -15,7 +15,7 @@ npm run build    # gera /dist para hospedar (GitHub Pages, Netlify, Vercel...)
 
 | O quê | Arquivo |
 |---|---|
-| Número do WhatsApp (troque `SEUNUMERO`) | `src/data/site.ts` → `WHATSAPP_URL` |
+| Número do WhatsApp | `src/data/site.ts` → `WHATSAPP_URL` |
 | Instagram (aparece no rodapé quando preenchido) | `src/data/site.ts` → `INSTAGRAM_URL` |
 | Preço e itens do plano | `src/data/site.ts` → `PRICE`, `PLAN_ITEMS` |
 | Perguntas frequentes | `src/data/site.ts` → `FAQ` |
@@ -34,3 +34,8 @@ npm run build    # gera /dist para hospedar (GitHub Pages, Netlify, Vercel...)
 - `src/sections/` uma seção por arquivo (Hero, Transformation, About, Why, Services, Portfolio, Plan, Process, Faq, Final).
 - `src/components/DemoSite.tsx` mini landing pages de demonstração, desenhadas em HTML/CSS.
 - Respeita `prefers-reduced-motion`: sem animações de rolagem, a narrativa de transformação vira uma lista com o resultado final.
+
+## Publicação
+
+Cada push na branch `main` publica o site no GitHub Pages automaticamente (`.github/workflows/deploy.yml`).
+Para usar um domínio próprio, configure em Settings → Pages → Custom domain.

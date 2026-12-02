@@ -2,11 +2,11 @@
 // Configuração central do site. Edite aqui sem mexer no layout.
 // ---------------------------------------------------------------
 
-/** Troque SEUNUMERO pelo número com DDI e DDD, só dígitos. Ex.: 5534999999999 */
-export const WHATSAPP_URL = 'https://wa.me/SEUNUMERO'
+/** Número com DDI e DDD, só dígitos. */
+export const WHATSAPP_URL = 'https://wa.me/5547991477267'
 
-/** Quando tiver o Instagram, coloque a URL completa aqui. Enquanto for null, o link não aparece. */
-export const INSTAGRAM_URL: string | null = null
+/** URL completa do Instagram. Se for null, o link não aparece. */
+export const INSTAGRAM_URL: string | null = 'https://www.instagram.com/tailonfvieira/'
 
 export const PRICE = { int: '318', cents: '95', full: 'R$ 318,95' }
 
