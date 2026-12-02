@@ -280,10 +280,10 @@ body::after {
 .hero__copy {
   position: relative;
   z-index: 2;
-  width: min(700px, 44vw);
+  width: min(640px, 40vw);
 }
 .hero__title {
-  font: 700 clamp(44px, min(5.4vw, 10vh), 96px) / 0.95 var(--display);
+  font: 700 clamp(40px, min(4.3vw, 8.6vh), 80px) / 0.98 var(--display);
   font-stretch: 115%;
   letter-spacing: -0.045em;
   text-wrap: balance;
@@ -293,7 +293,7 @@ body::after {
 }
 .hero__sub {
   margin-top: 30px;
-  max-width: 38ch;
+  max-width: 44ch;
   font-size: 18px;
   line-height: 1.55;
   color: rgba(242, 243, 240, 0.7);
@@ -352,7 +352,7 @@ body::after {
     width: auto;
   }
   .hero__title {
-    font-size: clamp(38px, 8vw, 72px);
+    font-size: clamp(34px, 7vw, 64px);
   }
   /* no celular a cena vem depois do texto, num bloco próprio */
   .hero__stage {
@@ -1103,7 +1103,7 @@ body::after {
 
 @media (max-width: 760px) {
   .hero__title {
-    font-size: clamp(38px, 10.6vw, 60px);
+    font-size: clamp(32px, 9.2vw, 52px);
   }
   .hero__sub {
     margin-top: 18px;
@@ -1504,4 +1504,9 @@ body::after {
   .contact__btn small {
     display: none;
   }
+}
+
+/* a ênfase do título não se parte em duas linhas */
+.hero__chrome {
+  white-space: nowrap;
 }

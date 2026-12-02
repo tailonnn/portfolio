@@ -60,12 +60,12 @@ export function Hero() {
     <section className={`hero ${webgl ? '' : 'hero--flat'}`} id="inicio" ref={root} aria-labelledby="hero-title">
       <div className="hero__copy">
         <h1 className="hero__title" id="hero-title">
-          Seu próximo cliente já está <span className="hero__chrome">procurando</span>
+          Seu próximo cliente está a um clique de <span className="hero__chrome">encontrar você</span>
           <span className="hero__dot">.</span>
         </h1>
         <p className="hero__sub">
-          Landing pages sob medida para pequenos negócios, profissionais autônomos e empresas locais que querem ser
-          encontrados e escolhidos na internet.
+          Landing pages feitas sob medida para pequenos negócios, profissionais autônomos e empresas locais, para destacar
+          seu trabalho, conquistar confiança e transformar visitas em novos clientes.
         </p>
       </div>
 

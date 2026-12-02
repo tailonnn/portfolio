@@ -251,7 +251,7 @@ export function createShowcaseScene(canvas: HTMLCanvasElement, opts: { still?: b
     const s = narrow ? Math.min(visW / 7.5, visH / 5.3) : Math.min((visW * 0.58) / 7.6, (visH * 0.82) / 5.4)
     root.scale.setScalar(s)
     // o centro visual da composição fica ~0,5 à direita da origem
-    baseX = narrow ? -0.4 * s : visW * 0.19 - 0.45 * s
+    baseX = narrow ? -0.4 * s : visW * 0.215 - 0.45 * s
     turn = narrow ? -0.2 : -0.38
     baseY = narrow ? 0 : -visH * 0.02
     if (still) render()
