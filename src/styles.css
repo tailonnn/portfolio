@@ -310,9 +310,21 @@ svg {
   color: var(--paper);
   transition: background 0.3s, color 0.3s;
 }
-.scrolled .nav {
+/* o fundo desfocado fica num pseudo-elemento: backdrop-filter no próprio .nav
+   prenderia o menu mobile (position: fixed) dentro da altura da barra */
+.nav::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -2;
   background: rgba(10, 11, 10, 0.92);
+  -webkit-backdrop-filter: blur(10px);
   backdrop-filter: blur(10px);
+  opacity: 0;
+  transition: opacity 0.3s;
+}
+.scrolled .nav::before {
+  opacity: 1;
 }
 .nav__brand {
   display: flex;
@@ -3144,5 +3156,29 @@ body::after {
   }
   .walker.is-on {
     transform: translate(calc(100vw - 100px), 0);
+  }
+}
+
+/* menu mobile: trava a rolagem da página enquanto está aberto */
+.menu-open {
+  overflow: hidden;
+}
+@media (max-width: 900px) {
+  .nav__links a {
+    opacity: 0;
+    transform: translateY(14px);
+    transition: opacity 0.35s, transform 0.45s var(--ease);
+  }
+  .is-open .nav__links a {
+    opacity: 1;
+    transform: none;
+  }
+  .is-open .nav__links a:nth-child(2) { transition-delay: 0.05s; }
+  .is-open .nav__links a:nth-child(3) { transition-delay: 0.1s; }
+  .is-open .nav__links a:nth-child(4) { transition-delay: 0.15s; }
+  .is-open .nav__links a:nth-child(5) { transition-delay: 0.2s; }
+  .nav__links {
+    height: 100dvh;
+    overscroll-behavior: contain;
   }
 }

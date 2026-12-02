@@ -37,6 +37,15 @@ function Nav() {
     return () => window.removeEventListener('scroll', on)
   }, [])
 
+  // trava a rolagem com o menu aberto e fecha com Esc
+  useEffect(() => {
+    document.documentElement.classList.toggle('menu-open', open)
+    if (!open) return
+    const onKey = (e: KeyboardEvent) => e.key === 'Escape' && setOpen(false)
+    window.addEventListener('keydown', onKey)
+    return () => window.removeEventListener('keydown', onKey)
+  }, [open])
+
   return (
     <header className={`nav ${open ? 'is-open' : ''}`}>
       <a className="nav__brand" href="#inicio" aria-label="Tailon Felippe Vieira, início">
