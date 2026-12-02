@@ -1,5 +1,6 @@
 import { Dobra } from '../components/Dobra'
 import { INSTAGRAM_URL, WHATSAPP_URL } from '../data/site'
+import logo from '../assets/voxsite-logo.png'
 
 export function Contact() {
   return (
@@ -26,7 +27,7 @@ export function Contact() {
       </section>
       <footer className="foot">
         <div className="wrap foot__inner">
-          <strong>Tailon Felippe Vieira</strong>
+          <img className="foot__logo" src={logo} alt="Voxsite" width={105} height={20} />
           <span>Landing pages para negócios</span>
           {INSTAGRAM_URL && (
             <a href={INSTAGRAM_URL} target="_blank" rel="noopener">

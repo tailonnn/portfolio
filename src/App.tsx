@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react'
 import { Dobra } from './components/Dobra'
 import { useMouseVars } from './components/util'
 import { NAV } from './data/site'
+import logo from './assets/voxsite-logo.png'
 import { Hero } from './sections/Hero'
 import { Service } from './sections/Service'
 import { Work } from './sections/Work'
@@ -48,16 +49,8 @@ function Nav() {
 
   return (
     <header className={`nav ${open ? 'is-open' : ''}`}>
-      <a className="nav__brand" href="#inicio" aria-label="Tailon Felippe Vieira, início">
-        <span className="nav__mark" aria-hidden>
-          <svg viewBox="0 0 40 48">
-            <path d="M4 2 H26 L36 12 V46 H4 Z" />
-            <path d="M26 2 V12 H36 Z" />
-          </svg>
-        </span>
-        <span className="nav__name">
-          tailon<b>felippe</b>vieira
-        </span>
+      <a className="nav__brand" href="#inicio" aria-label="Voxsite, início">
+        <img className="nav__logo" src={logo} alt="Voxsite" width={137} height={26} />
       </a>
       <button className="nav__toggle" aria-expanded={open} aria-controls="nav-links" onClick={() => setOpen(!open)}>
         <span className="sr-only">Menu</span>

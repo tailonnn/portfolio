@@ -1,4 +1,4 @@
-# Site portfólio · Tailon Felippe Vieira
+# Site portfólio · Voxsite
 
 Landing page autoral para divulgar o serviço de criação de landing pages.
 Stack: Vite + React + TypeScript + GSAP (ScrollTrigger). CSS próprio, sem framework.

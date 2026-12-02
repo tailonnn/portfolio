@@ -27,7 +27,7 @@ export function Service() {
           </h2>
           <div className="svc__about">
             <p>
-              Sou Tailon Felippe Vieira. Crio landing pages personalizadas para negócios que ainda não têm uma presença
+              A Voxsite cria landing pages personalizadas para negócios que ainda não têm uma presença
               própria na internet, ou que merecem uma melhor.
             </p>
             <p>

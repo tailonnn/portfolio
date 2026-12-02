@@ -1,5 +1,5 @@
 /*
-  TAILON FELIPPE VIEIRA — v3
+  VOXSITE — v3
   Menos elementos, mais impacto. Preto anodizado, alumínio, papel e um
   único verde de sinal. Archivo (larguras variáveis) + Instrument Sans.
 */
@@ -181,25 +181,10 @@ body::after {
   gap: 10px;
   text-decoration: none;
 }
-.nav__mark {
-  width: 18px;
-}
-.nav__mark path:first-child {
-  fill: #cfd3d5;
-}
-.nav__mark path:last-child {
-  fill: var(--green);
-}
-.nav__name {
-  font: 600 17px/1 var(--display);
-  font-stretch: 112%;
-  letter-spacing: -0.01em;
-}
-.nav__name b {
-  font-weight: 400;
-  font-stretch: 62%;
-  margin: 0 3px;
-  opacity: 0.7;
+.nav__logo {
+  display: block;
+  height: 24px;
+  width: auto;
 }
 .nav__links {
   margin-left: auto;
@@ -1509,4 +1494,10 @@ body::after {
 /* a ênfase do título não se parte em duas linhas */
 .hero__chrome {
   white-space: nowrap;
+}
+
+.foot__logo {
+  display: block;
+  height: 18px;
+  width: auto;
 }
