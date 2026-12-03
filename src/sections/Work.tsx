@@ -1,6 +1,5 @@
-import { useEffect, useRef, useState, type MouseEvent } from 'react'
-import { DemoSite } from '../components/DemoSite'
-import { PROJECTS, type Project } from '../data/portfolio'
+import type { MouseEvent } from 'react'
+import { PROJECTS } from '../data/portfolio'
 
 function tilt(e: MouseEvent<HTMLElement>) {
   const el = e.currentTarget
@@ -14,80 +13,44 @@ function untilt(e: MouseEvent<HTMLElement>) {
 }
 
 export function Work() {
-  const [open, setOpen] = useState<Project | null>(null)
-  const dlg = useRef<HTMLDialogElement>(null)
-  const items = PROJECTS.filter((p) => p.kind !== 'slot')
-
-  useEffect(() => {
-    const d = dlg.current
-    if (!d) return
-    if (open && !d.open) d.showModal()
-    if (!open && d.open) d.close()
-  }, [open])
-
   return (
     <section className="work" id="trabalhos" aria-labelledby="work-title">
       <div className="wrap">
         <header className="work__head">
           <h2 id="work-title">Trabalhos</h2>
           <p>
-            Três demonstrações de estilo, para negócios fictícios. Cada uma nasce de uma identidade diferente: a próxima
-            pode ser a do seu negócio.
+            Três modelos publicados, cada um com identidade própria. Os negócios são fictícios: abra e navegue como um
+            cliente faria.
           </p>
         </header>
 
         <div className="work__grid">
-          {items.map((p, i) => (
+          {PROJECTS.map((p, i) => (
             <article key={p.id} className={`work__item work__item--${i}`} onMouseMove={tilt} onMouseLeave={untilt}>
-              <button className="work__visual" onClick={() => (p.kind === 'real' && p.url ? window.open(p.url) : setOpen(p))}>
-                <span className="sr-only">Ver projeto {p.name}</span>
-                {p.image ? (
-                  <img src={p.image} alt="" loading="lazy" />
-                ) : (
-                  <>
-                    <span className="work__desk">
-                      <DemoSite project={p} />
-                    </span>
-                    {i === 0 && (
-                      <span className="work__phone">
-                        <DemoSite project={p} device="phone" />
-                      </span>
-                    )}
-                  </>
+              <a className="work__visual" href={p.url} target="_blank" rel="noopener">
+                <span className="sr-only">Abrir o modelo {p.name} em uma nova aba</span>
+                <span className="work__desk">
+                  <img src={p.image} alt="" loading="lazy" width={1600} height={1000} />
+                </span>
+                {i === 0 && (
+                  <span className="work__phone">
+                    <img src={p.phone} alt="" loading="lazy" width={585} height={1266} />
+                  </span>
                 )}
-              </button>
+              </a>
               <div className="work__meta">
                 <span>{p.category}</span>
-                <h3>{p.name}</h3>
-                {p.kind === 'demo' && <em>Demonstração</em>}
+                <h3>
+                  <a href={p.url} target="_blank" rel="noopener">
+                    {p.name}
+                  </a>
+                </h3>
+                <em>{p.kind === 'modelo' ? 'Modelo · abrir ↗' : 'Abrir ↗'}</em>
               </div>
             </article>
           ))}
         </div>
       </div>
-
-      <dialog className="work__dialog" ref={dlg} onClose={() => setOpen(null)} aria-label={open ? `Projeto ${open.name}` : 'Projeto'}>
-        {open && (
-          <div className="work__dialog-inner">
-            <header>
-              <div>
-                <span>{open.category} · demonstração</span>
-                <h3>{open.name}</h3>
-              </div>
-              <button onClick={() => setOpen(null)}>Fechar</button>
-            </header>
-            <div className="work__dialog-body">
-              <div className="work__dialog-desk">
-                <DemoSite project={open} />
-              </div>
-              <div className="work__dialog-phone">
-                <DemoSite project={open} device="phone" />
-              </div>
-            </div>
-            <p>{open.blurb} Negócio fictício, criado para demonstrar o estilo do trabalho.</p>
-          </div>
-        )}
-      </dialog>
     </section>
   )
 }
