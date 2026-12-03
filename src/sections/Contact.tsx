@@ -34,6 +34,7 @@ export function Contact() {
               Instagram
             </a>
           )}
+          <a href="./privacidade.html">Política de privacidade</a>
           <span className="foot__copy">© {new Date().getFullYear()}</span>
         </div>
       </footer>

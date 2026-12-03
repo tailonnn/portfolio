@@ -1501,3 +1501,62 @@ body::after {
   height: 18px;
   width: auto;
 }
+
+/* ---------- página de privacidade ---------- */
+.priv-page {
+  background: var(--black);
+  color: var(--paper);
+}
+.priv-nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: calc(22px + env(safe-area-inset-top, 0px)) var(--gut-r) 22px var(--gut-l);
+}
+.priv-nav img {
+  display: block;
+  height: 24px;
+  width: auto;
+}
+.priv-back {
+  font-size: 15px;
+  text-decoration: none;
+  color: rgba(242, 243, 240, 0.7);
+}
+.priv-back:hover {
+  color: var(--paper);
+}
+.priv {
+  max-width: 720px;
+  padding: clamp(48px, 9vh, 110px) var(--gut-r) clamp(64px, 12vh, 140px) var(--gut-l);
+  margin: 0 auto;
+}
+.priv h1 {
+  font: 700 clamp(40px, 6vw, 72px) / 0.96 var(--display);
+  font-stretch: 115%;
+  letter-spacing: -0.04em;
+}
+.priv__date {
+  margin-top: 18px;
+  font: 500 12px/1.4 var(--mono);
+  color: var(--green);
+}
+.priv section {
+  margin-top: 44px;
+  padding-top: 24px;
+  border-top: 1px solid var(--hair-d);
+}
+.priv h2 {
+  font: 600 21px/1.2 var(--display);
+  font-stretch: 108%;
+  margin-bottom: 10px;
+}
+.priv p {
+  color: rgba(242, 243, 240, 0.72);
+  line-height: 1.65;
+}
+.priv a {
+  color: var(--paper);
+  text-decoration-color: var(--green);
+  text-underline-offset: 3px;
+}
