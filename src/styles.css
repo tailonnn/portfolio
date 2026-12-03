@@ -320,9 +320,23 @@ body::after {
   letter-spacing: 0.02em;
   color: rgba(242, 243, 240, 0.42);
 }
-.hero__caption span {
+.hero__caption > span:first-child {
   color: var(--green);
   margin-right: 8px;
+}
+.hero__caption {
+  pointer-events: auto;
+}
+.hero__caption a {
+  color: rgba(242, 243, 240, 0.62);
+  text-decoration: none;
+  border-bottom: 1px solid transparent;
+  transition: color 0.2s, border-color 0.2s;
+}
+.hero__caption a:hover,
+.hero__caption a:focus-visible {
+  color: var(--paper);
+  border-color: var(--green);
 }
 
 /* telas estreitas ou em pé: texto em cima, cena embaixo */

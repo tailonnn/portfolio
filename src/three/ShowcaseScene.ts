@@ -1,6 +1,6 @@
 // ---------------------------------------------------------------
 // Cena 3D da abertura: uma pequena galeria flutuante com as
-// demonstrações reais do portfólio. Três janelas de navegador em
+// prévias reais publicadas (Cedro, Lumi e Plume). Três janelas de navegador em
 // profundidade e um celular mostrando a versão móvel.
 // Movimento: entrada em cascata, flutuação lenta, paralaxe pelo
 // mouse e um leve afastamento quando a abertura sai da tela.
@@ -8,10 +8,12 @@
 import * as THREE from 'three'
 import { RoundedBoxGeometry } from 'three/examples/jsm/geometries/RoundedBoxGeometry.js'
 import { RoomEnvironment } from 'three/examples/jsm/environments/RoomEnvironment.js'
-import navalha from '../assets/hero/navalha.webp'
-import olhar from '../assets/hero/olhar.webp'
-import esmalte from '../assets/hero/esmalte.webp'
-import olharM from '../assets/hero/olhar-m.webp'
+import cedro from '../assets/hero/cedro.webp'
+import lumi from '../assets/hero/lumi.webp'
+import plume from '../assets/hero/plume.webp'
+import cedroM from '../assets/hero/cedro-m.webp'
+import lumiM from '../assets/hero/lumi-m.webp'
+import plumeM from '../assets/hero/plume-m.webp'
 
 export type SceneHandle = {
   setProgress: (p: number) => void
@@ -22,6 +24,12 @@ export type SceneHandle = {
 
 const clamp = (v: number, a = 0, b = 1) => Math.min(b, Math.max(a, v))
 const easeOut = (t: number) => 1 - Math.pow(1 - t, 4)
+const easeInOut = (t: number) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2)
+
+// rodízio: a cada CYCLE segundos as janelas trocam de lugar (fundo → meio → frente)
+const CYCLE_START = 4.5
+const CYCLE = 6.5
+const MOVE = 1.9
 
 // plano com cantos arredondados e UV de 0 a 1 (para a tela)
 function roundedPlane(w: number, h: number, r: number) {
@@ -84,6 +92,8 @@ type Item = {
   delay: number
   phase: number
   sheen: THREE.Mesh
+  /** janelas: índice no rodízio; o celular não tem */
+  lane?: number
 }
 
 export function createShowcaseScene(canvas: HTMLCanvasElement, opts: { still?: boolean } = {}): SceneHandle {
@@ -199,10 +209,18 @@ export function createShowcaseScene(canvas: HTMLCanvasElement, opts: { still?: b
     const sh = new THREE.Mesh(keep(new THREE.PlaneGeometry(W * 2.1, H * 1.6)), M.shadow)
     sh.position.set(0.1, -0.22, -0.1)
     g.add(sh)
-    return { g, sheen }
+    return { g, sheen, screen: sm }
   }
 
-  const add = (made: { g: THREE.Group; sheen: THREE.Mesh }, x: number, y: number, z: number, ry: number, delay: number) => {
+  const add = (
+    made: { g: THREE.Group; sheen: THREE.Mesh },
+    x: number,
+    y: number,
+    z: number,
+    ry: number,
+    delay: number,
+    lane?: number,
+  ) => {
     root.add(made.g)
     items.push({
       obj: made.g,
@@ -212,14 +230,20 @@ export function createShowcaseScene(canvas: HTMLCanvasElement, opts: { still?: b
       delay,
       phase: items.length * 1.7,
       sheen: made.sheen,
+      lane,
     })
   }
 
   // composição: do fundo para a frente
-  add(browser(esmalte), 1.75, 1.45, -2.9, 0, 0.0)
-  add(browser(navalha), -1.15, 0.85, -1.5, 0, 0.12)
-  add(browser(olhar), 0.6, -0.55, 0, 0, 0.24)
-  add(phone(olharM), -1.75, -1.2, 1.1, 0.1, 0.42)
+  // lugares das janelas: fundo, meio e frente
+  const SLOTS = [new THREE.Vector3(1.75, 1.45, -2.9), new THREE.Vector3(-1.15, 0.85, -1.5), new THREE.Vector3(0.6, -0.55, 0)]
+  const SITES = [lumi, cedro, plume]
+  const phoneTex = [lumiM, cedroM, plumeM].map((u) => (u === plumeM ? null : tex(u)))
+  SITES.forEach((url, i) => add(browser(url), SLOTS[i].x, SLOTS[i].y, SLOTS[i].z, 0, i * 0.12, i))
+  const ph = phone(plumeM)
+  phoneTex[2] = ph.screen.map
+  add(ph, -1.75, -1.2, 1.1, 0.1, 0.42)
+  let phoneSite = 2
 
   // estado
   let target = 0
@@ -274,7 +298,9 @@ export function createShowcaseScene(canvas: HTMLCanvasElement, opts: { still?: b
     py += (ty - py) * k * 0.9
     // só desenha enquanto algo se move: parado, a imagem fica 100% estável
     const moving =
-      t < 2.4 || Math.abs(target - prog) > 1e-4 || Math.abs(tx - px) > 1e-4 || Math.abs(ty - py) > 1e-4 || dirty
+      t < 2.4 ||
+      (t > CYCLE_START && (t - CYCLE_START) % CYCLE < MOVE + 0.1) ||
+      Math.abs(target - prog) > 1e-4 || Math.abs(tx - px) > 1e-4 || Math.abs(ty - py) > 1e-4 || dirty
     if (!moving) return
     dirty = false
     place(t)
@@ -282,13 +308,32 @@ export function createShowcaseScene(canvas: HTMLCanvasElement, opts: { still?: b
   }
 
   function place(t: number) {
+    // rodízio: passo atual e progresso da troca
+    const ct = still ? -1 : t - CYCLE_START
+    const step = ct < 0 ? 0 : Math.floor(ct / CYCLE) + 1
+    const mk = ct < 0 ? 1 : easeInOut(clamp((ct - (step - 1) * CYCLE) / MOVE))
     for (const it of items) {
       // entrada: sobe da profundidade em cascata
       const e = still ? 1 : easeOut(clamp((t - 0.15 - it.delay) / 1.6))
+      let hx = it.home.x
+      let hy = it.home.y
+      let hz = it.home.z
+      if (it.lane !== undefined && step > 0) {
+        const from = SLOTS[(it.lane + step - 1) % 3]
+        const to = SLOTS[(it.lane + step) % 3]
+        const arc = Math.sin(Math.PI * mk)
+        hx = from.x + (to.x - from.x) * mk
+        hz = from.z + (to.z - from.z) * mk
+        // quem sai da frente para o fundo passa por baixo e mais longe, sem cruzar as outras
+        const goingBack = to.z < from.z - 2
+        hy = from.y + (to.y - from.y) * mk + (goingBack ? -0.5 * arc : 0.15 * arc)
+        if (goingBack) hz -= 1.6 * arc
+      }
+      const depth = hz
       it.obj.position.set(
-        it.home.x,
-        it.home.y - (1 - e) * 0.9 + prog * it.depth * -0.35,
-        it.home.z - (1 - e) * 4 + prog * it.depth * 0.6,
+        hx,
+        hy - (1 - e) * 0.9 + prog * depth * -0.35,
+        hz - (1 - e) * 4 + prog * depth * 0.6,
       )
       it.obj.rotation.set(
         it.rot.x + (1 - e) * 0.35,
@@ -299,6 +344,14 @@ export function createShowcaseScene(canvas: HTMLCanvasElement, opts: { still?: b
       // brilho acompanha o mouse
       it.sheen.material && ((it.sheen.material as THREE.MeshBasicMaterial).map!.offset.x = -px * 0.35 - 0.1)
       ;(it.sheen.material as THREE.MeshBasicMaterial).opacity = 0.05 * e
+    }
+    if (step > 0 && mk >= 0.5) {
+      const front = (((2 - step) % 3) + 3) % 3
+      if (front !== phoneSite && phoneTex[front]) {
+        phoneSite = front
+        ph.screen.map = phoneTex[front]
+        ph.screen.needsUpdate = true
+      }
     }
     root.position.set(baseX, baseY + prog * 0.8, 0)
     root.rotation.set(0.1 + py * 0.035 + prog * 0.12, turn + px * 0.08, 0.015)

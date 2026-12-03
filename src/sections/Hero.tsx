@@ -1,7 +1,13 @@
 import { useEffect, useRef, useState } from 'react'
 import type { SceneHandle } from '../three/ShowcaseScene'
 import { prefersReducedMotion } from '../components/util'
-import navalha from '../assets/hero/navalha.webp'
+import plume from '../assets/hero/plume.webp'
+
+const MODELOS = [
+  { nome: 'Cedro Barbearia', url: 'https://tailonnn.github.io/previas/modelo-barbearia-cedro/' },
+  { nome: 'Lumi Esmalteria', url: 'https://tailonnn.github.io/previas/modelo-unhas-lumi/' },
+  { nome: 'Plume Lash Studio', url: 'https://tailonnn.github.io/previas/modelo-cilios-plume/' },
+]
 
 export function Hero() {
   const root = useRef<HTMLElement>(null)
@@ -71,9 +77,17 @@ export function Hero() {
 
       <div className="hero__stage">
         <canvas className="hero__canvas" ref={canvas} aria-hidden />
-        <img className="hero__flat" src={navalha} alt="" aria-hidden />
+        <img className="hero__flat" src={plume} alt="" aria-hidden />
         <p className="hero__caption">
-          <span>Demonstrações</span> Navalha &amp; Cia · Studio Olhar · Ateliê Esmalte
+          <span>Modelos</span>
+          {MODELOS.map((m, i) => (
+            <span key={m.url} className="hero__model">
+              {i > 0 && ' · '}
+              <a href={m.url} target="_blank" rel="noopener">
+                {m.nome}
+              </a>
+            </span>
+          ))}
         </p>
       </div>
     </section>
