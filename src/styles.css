@@ -1,27 +1,21 @@
 /*
   VOXSITE — v3
-  Menos elementos, mais impacto. Preto anodizado, alumínio, papel e um
-  único verde de sinal. Archivo (larguras variáveis) + Instrument Sans.
+  Menos elementos, mais impacto. Preto, branco e um único verde-limão. Archivo (larguras variáveis) + Instrument Sans.
 */
 
 :root {
   color-scheme: light;
-  --black: #0a0b0a;
-  --graphite: #151716;
-  --steel: #2a2e2c;
-  --paper: #f2f3f0;
-  --white: #fbfbf9;
-  --ink: #0a0b0a;
-  --muted: #5d625e;
-  --hair: rgba(10, 11, 10, 0.14);
-  --hair-d: rgba(242, 243, 240, 0.14);
-  --green: #3be37f;
-  --green-deep: #0f7a43;
-  --green-sig: #3be37f;
-  --tang: #3be37f;
-  --tang-deep: #1fa75b;
-  --cobalt: #0f7a43;
-  --silver: linear-gradient(176deg, #fdfdfd 0%, #d3d6d8 30%, #8e9498 49%, #c9cdd0 52%, #f2f3f4 72%, #a3a8ac 100%);
+  /* paleta: preto, branco e um único verde-limão */
+  --black: #000000;
+  --paper: #ffffff;
+  --white: #ffffff;
+  --ink: #000000;
+  --muted: rgba(0, 0, 0, 0.62);
+  --hair: rgba(0, 0, 0, 0.14);
+  --hair-d: rgba(255, 255, 255, 0.16);
+  --green: #c6ff00;
+  --green-deep: #000000;
+  --silver: #c6ff00;
   --display: 'Archivo', 'Arial Narrow', system-ui, sans-serif;
   --text: 'Instrument Sans', system-ui, -apple-system, 'Segoe UI', sans-serif;
   --mono: 'JetBrains Mono', ui-monospace, monospace;
@@ -166,7 +160,7 @@ body::after {
   position: absolute;
   inset: 0;
   z-index: -2;
-  background: rgba(10, 11, 10, 0.82);
+  background: rgba(0, 0, 0, 0.82);
   -webkit-backdrop-filter: blur(14px) saturate(1.2);
   backdrop-filter: blur(14px) saturate(1.2);
   opacity: 0;
@@ -251,7 +245,7 @@ body::after {
   align-items: center;
   padding: calc(110px + env(safe-area-inset-top, 0px)) var(--gut-r) 90px var(--gut-l);
   overflow: hidden;
-  background: radial-gradient(60% 70% at 72% 52%, #17201b 0%, #0f1210 45%, var(--black) 78%);
+  background: radial-gradient(60% 70% at 72% 52%, #000000 0%, #000000 45%, var(--black) 78%);
   color: var(--paper);
 }
 .hero::before {
@@ -259,7 +253,7 @@ body::after {
   content: '';
   position: absolute;
   inset: 0;
-  background: repeating-linear-gradient(90deg, rgba(242, 243, 240, 0.028) 0 1px, transparent 1px calc(100% / 12));
+  background: repeating-linear-gradient(90deg, rgba(255, 255, 255, 0.028) 0 1px, transparent 1px calc(100% / 12));
   pointer-events: none;
 }
 .hero__copy {
@@ -281,7 +275,7 @@ body::after {
   max-width: 44ch;
   font-size: 18px;
   line-height: 1.55;
-  color: rgba(242, 243, 240, 0.7);
+  color: rgba(255, 255, 255, 0.7);
 }
 .hero__stage {
   position: absolute;
@@ -310,7 +304,7 @@ body::after {
   width: min(44vw, 640px);
   border-radius: 8px;
   transform: translateY(-50%) perspective(1400px) rotateY(-16deg) rotateX(5deg);
-  box-shadow: 0 50px 80px -30px rgba(0, 0, 0, 0.8), 0 0 0 6px #1a1d1c;
+  box-shadow: 0 50px 80px -30px rgba(0, 0, 0, 0.8), 0 0 0 6px #000000;
 }
 .hero__caption {
   position: absolute;
@@ -318,7 +312,7 @@ body::after {
   bottom: 32px;
   font: 500 11px/1.4 var(--mono);
   letter-spacing: 0.02em;
-  color: rgba(242, 243, 240, 0.42);
+  color: rgba(255, 255, 255, 0.42);
 }
 .hero__caption > span:first-child {
   color: var(--green);
@@ -328,7 +322,7 @@ body::after {
   pointer-events: auto;
 }
 .hero__caption a {
-  color: rgba(242, 243, 240, 0.62);
+  color: rgba(255, 255, 255, 0.62);
   text-decoration: none;
   border-bottom: 1px solid transparent;
   transition: color 0.2s, border-color 0.2s;
@@ -398,7 +392,7 @@ body::after {
   display: grid;
   gap: 18px;
   font-size: 17px;
-  color: #2b2f2c;
+  color: #000000;
 }
 .svc__sign {
   width: 150px;
@@ -468,7 +462,7 @@ body::after {
 .svc__features li:not(:last-child)::after {
   content: '/';
   margin: 0 0.42em;
-  color: #b4b8b5;
+  color: #ffffff;
   font-weight: 300;
 }
 .svc__included {
@@ -522,7 +516,7 @@ body::after {
 .work__head p {
   grid-column: 8 / -1;
   max-width: 40ch;
-  color: rgba(242, 243, 240, 0.62);
+  color: rgba(255, 255, 255, 0.62);
 }
 .work__grid {
   display: grid;
@@ -543,7 +537,7 @@ body::after {
   width: 100%;
   aspect-ratio: 16 / 11;
   border-radius: 16px;
-  background: linear-gradient(160deg, #1d201e, #111312);
+  background: linear-gradient(160deg, #0a0a0a, #000000);
   box-shadow: inset 0 0 0 1px var(--hair-d);
   overflow: hidden;
   perspective: 1400px;
@@ -574,7 +568,7 @@ body::after {
   aspect-ratio: 9 / 19;
   border-radius: 18px;
   overflow: hidden;
-  box-shadow: 0 0 0 5px #0a0b0a, 0 0 0 6px rgba(255, 255, 255, 0.14), 0 30px 50px -10px rgba(0, 0, 0, 0.7);
+  box-shadow: 0 0 0 5px #000000, 0 0 0 6px rgba(255, 255, 255, 0.14), 0 30px 50px -10px rgba(0, 0, 0, 0.7);
   transition: transform 0.8s var(--ease);
 }
 .work__item:hover .work__phone {
@@ -608,7 +602,7 @@ body::after {
 }
 .work__meta span {
   font-size: 14px;
-  color: rgba(242, 243, 240, 0.55);
+  color: rgba(255, 255, 255, 0.55);
   order: 2;
 }
 .work__meta h3 {
@@ -625,7 +619,7 @@ body::after {
   padding: 6px 10px;
   border-radius: 999px;
   box-shadow: inset 0 0 0 1px var(--hair-d);
-  color: rgba(242, 243, 240, 0.7);
+  color: rgba(255, 255, 255, 0.7);
 }
 
 /* ---------- PROCESSO ---------- */
@@ -684,7 +678,7 @@ body::after {
   font: 300 clamp(48px, 4.4vw, 72px) / 1 var(--display);
   font-stretch: 100%;
   letter-spacing: -0.04em;
-  color: #a9ada9;
+  color: #ffffff;
   margin-bottom: 28px;
 }
 .proc__steps h3 {
@@ -791,14 +785,14 @@ body::after {
 .faq__a p {
   padding: 0 48px 28px 0;
   max-width: 62ch;
-  color: #3a3f3b;
+  color: #000000;
 }
 
 /* ---------- CONTATO ---------- */
 .contact {
   position: relative;
   padding-block: var(--space) clamp(72px, 8vw, 120px);
-  background: radial-gradient(80% 70% at 85% 100%, #1b1e1c 0%, var(--black) 65%);
+  background: radial-gradient(80% 70% at 85% 100%, #000000 0%, var(--black) 65%);
   color: var(--paper);
   overflow: clip;
 }
@@ -824,7 +818,7 @@ body::after {
 .contact__action p {
   max-width: 40ch;
   font-size: 18px;
-  color: rgba(242, 243, 240, 0.66);
+  color: rgba(255, 255, 255, 0.66);
 }
 .contact__btn {
   display: inline-flex;
@@ -843,7 +837,7 @@ body::after {
   height: 10px;
   border-radius: 50%;
   background: var(--green);
-  box-shadow: 0 0 0 4px rgba(59, 227, 127, 0.25);
+  box-shadow: 0 0 0 4px rgba(198, 255, 0, 0.3);
 }
 .contact__btn span,
 .contact__btn small {
@@ -871,11 +865,11 @@ body::after {
   justify-self: end;
   align-self: end;
   width: clamp(120px, 12vw, 190px);
-  --dobra-limb: #e8eae7;
+  --dobra-limb: #ffffff;
 }
 .foot {
-  background: #050605;
-  color: rgba(242, 243, 240, 0.55);
+  background: #000000;
+  color: rgba(255, 255, 255, 0.55);
   font-size: 14px;
 }
 .foot__inner {
@@ -1040,7 +1034,7 @@ body::after {
     display: block;
     width: 76px;
     margin-bottom: 18px;
-    --dobra-limb: #e8eae7;
+    --dobra-limb: #ffffff;
   }
 }
 
@@ -1273,7 +1267,7 @@ body::after {
 .priv-back {
   font-size: 15px;
   text-decoration: none;
-  color: rgba(242, 243, 240, 0.7);
+  color: rgba(255, 255, 255, 0.7);
 }
 .priv-back:hover {
   color: var(--paper);
@@ -1304,7 +1298,7 @@ body::after {
   margin-bottom: 10px;
 }
 .priv p {
-  color: rgba(242, 243, 240, 0.72);
+  color: rgba(255, 255, 255, 0.72);
   line-height: 1.65;
 }
 .priv a {

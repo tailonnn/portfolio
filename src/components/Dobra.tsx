@@ -18,8 +18,8 @@ type Props = {
   walk?: boolean
 }
 
-const INK = 'var(--dobra-limb, #0b0c0b)'
-const FACE = '#0b0c0b'
+const INK = 'var(--dobra-limb, #000000)'
+const FACE = '#000000'
 
 export function Dobra({ mood: moodIn = 'neutral', pose = 'idle', className = '', title, still, walk }: Props) {
   const uid = useId().replace(/:/g, '')
@@ -41,15 +41,15 @@ export function Dobra({ mood: moodIn = 'neutral', pose = 'idle', className = '',
     >
       <defs>
         <linearGradient id={`m${uid}`} x1="0" y1="0" x2="1" y2="1">
-          <stop offset="0" stopColor="#f6f7f8" />
-          <stop offset=".38" stopColor="#c3c7ca" />
-          <stop offset=".55" stopColor="#8f9599" />
-          <stop offset=".72" stopColor="#dfe2e4" />
-          <stop offset="1" stopColor="#a4a9ad" />
+          <stop offset="0" stopColor="#ffffff" />
+          <stop offset=".38" stopColor="#ffffff" />
+          <stop offset=".55" stopColor="#ffffff" />
+          <stop offset=".72" stopColor="#ffffff" />
+          <stop offset="1" stopColor="#ffffff" />
         </linearGradient>
         <linearGradient id={`f${uid}`} x1="0" y1="0" x2="1" y2="1">
-          <stop offset="0" stopColor="#5e6468" />
-          <stop offset="1" stopColor="#2c3033" />
+          <stop offset="0" stopColor="#000000" />
+          <stop offset="1" stopColor="#000000" />
         </linearGradient>
       </defs>
       {/* sombra no chão */}
@@ -99,7 +99,7 @@ export function Dobra({ mood: moodIn = 'neutral', pose = 'idle', className = '',
           strokeLinejoin="round"
         />
         {/* linhas de texto na barriga */}
-        <g className="dobra__lines" stroke="var(--green-sig, #3be37f)" strokeWidth="5" strokeLinecap="round">
+        <g className="dobra__lines" stroke="var(--green, #c6ff00)" strokeWidth="5" strokeLinecap="round">
           <path d="M34 110 H86" />
           <path d="M34 121 H70" />
         </g>
@@ -144,8 +144,8 @@ export function Dobra({ mood: moodIn = 'neutral', pose = 'idle', className = '',
         )}
 
         {/* bochechas */}
-        <ellipse cx="30" cy="84" rx="6" ry="3.5" fill="rgba(59,227,127,.55)" />
-        <ellipse cx="90" cy="84" rx="6" ry="3.5" fill="rgba(59,227,127,.55)" />
+        <ellipse cx="30" cy="84" rx="6" ry="3.5" fill="rgba(198,255,0,.75)" />
+        <ellipse cx="90" cy="84" rx="6" ry="3.5" fill="rgba(198,255,0,.75)" />
 
         {/* boca */}
         {mood === 'happy' || mood === 'proud' ? (

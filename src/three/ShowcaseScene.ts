@@ -116,7 +116,7 @@ export function createShowcaseScene(canvas: HTMLCanvasElement, opts: { still?: b
   const key = new THREE.DirectionalLight(0xffffff, 1.4)
   key.position.set(-5, 6, 8)
   scene.add(key)
-  const rim = new THREE.DirectionalLight(0xcfe9dc, 1)
+  const rim = new THREE.DirectionalLight(0xffffff, 1)
   rim.position.set(6, -2, -5)
   scene.add(rim)
 
@@ -130,10 +130,10 @@ export function createShowcaseScene(canvas: HTMLCanvasElement, opts: { still?: b
   }
 
   const M = {
-    frame: new THREE.MeshPhysicalMaterial({ color: 0x1a1d1c, metalness: 0.6, roughness: 0.35, clearcoat: 0.6, clearcoatRoughness: 0.3 }),
-    alu: new THREE.MeshPhysicalMaterial({ color: 0xc9cdd0, metalness: 1, roughness: 0.28, clearcoat: 0.4 }),
-    dot: new THREE.MeshBasicMaterial({ color: 0x3a3f3d }),
-    dotGreen: new THREE.MeshBasicMaterial({ color: 0x3be37f }),
+    frame: new THREE.MeshPhysicalMaterial({ color: 0x050505, metalness: 0.6, roughness: 0.35, clearcoat: 0.6, clearcoatRoughness: 0.3 }),
+    alu: new THREE.MeshPhysicalMaterial({ color: 0xffffff, metalness: 0.1, roughness: 0.35, clearcoat: 0.5 }),
+    dot: new THREE.MeshBasicMaterial({ color: 0xffffff }),
+    dotGreen: new THREE.MeshBasicMaterial({ color: 0xc6ff00 }),
     shadow: new THREE.MeshBasicMaterial({ map: softShadowTexture(), transparent: true, opacity: 0.55, depthWrite: false }),
   }
   const sheenMap = sheenTexture()
