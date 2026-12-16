@@ -131,7 +131,7 @@ export function createShowcaseScene(canvas: HTMLCanvasElement, opts: { still?: b
 
   const M = {
     frame: new THREE.MeshPhysicalMaterial({ color: 0x050505, metalness: 0.6, roughness: 0.35, clearcoat: 0.6, clearcoatRoughness: 0.3 }),
-    alu: new THREE.MeshPhysicalMaterial({ color: 0xffffff, metalness: 0.1, roughness: 0.35, clearcoat: 0.5 }),
+    alu: new THREE.MeshPhysicalMaterial({ color: 0x1c1c1e, metalness: 0.7, roughness: 0.4, clearcoat: 0.5, clearcoatRoughness: 0.3 }),
     dot: new THREE.MeshBasicMaterial({ color: 0xffffff }),
     dotGreen: new THREE.MeshBasicMaterial({ color: 0xc6ff00 }),
     shadow: new THREE.MeshBasicMaterial({ map: softShadowTexture(), transparent: true, opacity: 0.55, depthWrite: false }),
@@ -185,7 +185,7 @@ export function createShowcaseScene(canvas: HTMLCanvasElement, opts: { still?: b
     return { g, sheen }
   }
 
-  // celular: corpo de alumínio, tela com cantos arredondados
+  // celular: corpo de grafite (mesmo tom das janelas), tela com cantos arredondados
   function phone(url: string) {
     const W = 1.02
     const H = 2.12
