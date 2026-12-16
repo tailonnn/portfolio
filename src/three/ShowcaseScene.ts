@@ -131,7 +131,6 @@ export function createShowcaseScene(canvas: HTMLCanvasElement, opts: { still?: b
 
   const M = {
     frame: new THREE.MeshPhysicalMaterial({ color: 0x050505, metalness: 0.6, roughness: 0.35, clearcoat: 0.6, clearcoatRoughness: 0.3 }),
-    alu: new THREE.MeshPhysicalMaterial({ color: 0x1c1c1e, metalness: 0.7, roughness: 0.4, clearcoat: 0.5, clearcoatRoughness: 0.3 }),
     dot: new THREE.MeshBasicMaterial({ color: 0xffffff }),
     dotGreen: new THREE.MeshBasicMaterial({ color: 0xc6ff00 }),
     shadow: new THREE.MeshBasicMaterial({ map: softShadowTexture(), transparent: true, opacity: 0.55, depthWrite: false }),
@@ -185,28 +184,34 @@ export function createShowcaseScene(canvas: HTMLCanvasElement, opts: { still?: b
     return { g, sheen }
   }
 
-  // celular: corpo de grafite (mesmo tom das janelas), tela com cantos arredondados
+  // celular: mesma moldura dos celulares da seção Trabalhos (aro preto fino,
+  // filete claro de 14% por fora, cantos arredondados, sem notch)
   function phone(url: string) {
-    const W = 1.02
-    const H = 2.12
+    const SW = 0.96 // tela
+    const SH = (SW * 19) / 9
+    const SR = 0.115 // raio da tela (18px num celular de ~150px)
+    const RING = 0.032 // aro preto (5px)
+    const LINE = 0.0065 // filete claro (1px)
     const g = new THREE.Group()
-    const body = new THREE.Mesh(keep(new RoundedBoxGeometry(W, H, 0.11, 4, 0.13)), M.alu)
+    const black = new THREE.MeshBasicMaterial({ color: 0x000000 })
+    const body = new THREE.Mesh(keep(new RoundedBoxGeometry(SW + RING * 2, SH + RING * 2, 0.06, 4, SR + RING - 0.01)), black)
     g.add(body)
-    const bezel = new THREE.Mesh(keep(roundedPlane(W - 0.05, H - 0.05, 0.11)), M.frame)
-    bezel.position.z = 0.056
-    g.add(bezel)
+    const lineMat = new THREE.MeshBasicMaterial({ color: 0xffffff, transparent: true, opacity: 0.14, depthWrite: false })
+    const line = new THREE.Mesh(keep(roundedPlane(SW + (RING + LINE) * 2, SH + (RING + LINE) * 2, SR + RING + LINE)), lineMat)
+    line.position.z = 0.031
+    g.add(line)
+    const ring = new THREE.Mesh(keep(roundedPlane(SW + RING * 2, SH + RING * 2, SR + RING)), black)
+    ring.position.z = 0.032
+    g.add(ring)
     const sm = new THREE.MeshBasicMaterial({ map: tex(url), toneMapped: false })
     screens.push(sm)
-    const screen = new THREE.Mesh(keep(roundedPlane(W - 0.12, H - 0.12, 0.09)), sm)
-    screen.position.z = 0.058
+    const screen = new THREE.Mesh(keep(roundedPlane(SW, SH, SR)), sm)
+    screen.position.z = 0.033
     g.add(screen)
-    const island = new THREE.Mesh(keep(roundedPlane(0.26, 0.07, 0.035)), new THREE.MeshBasicMaterial({ color: 0x050505 }))
-    island.position.set(0, H / 2 - 0.13, 0.06)
-    g.add(island)
-    const sheen = makeSheen(W - 0.12, H - 0.12, 0.09)
-    sheen.position.z = 0.06
+    const sheen = makeSheen(SW, SH, SR)
+    sheen.position.z = 0.034
     g.add(sheen)
-    const sh = new THREE.Mesh(keep(new THREE.PlaneGeometry(W * 2.1, H * 1.6)), M.shadow)
+    const sh = new THREE.Mesh(keep(new THREE.PlaneGeometry(SW * 2.1, SH * 1.6)), M.shadow)
     sh.position.set(0.1, -0.22, -0.1)
     g.add(sh)
     return { g, sheen, screen: sm }
